@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Training Tracker</title>
+
+  <!-- This connects the HTML file to the CSS design file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🏋️</div>
+        <div>
+          <h1>My Training Tracker</h1>
+          <p>Build habit, don’t suffer. Get consistent, reduce soreness.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="month-select">📅 <strong>May 2026</strong>⌄</div>
+        <div class="profile" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="metrics">
+        <article class="metric-card done">
+          <div class="metric-icon">✓</div>
+          <div>
+            <p class="metric-label">Sessions Completed</p>
+            <p class="metric-value"><span id="completedTop">0</span> / <span id="totalTop">0</span></p>
+            <p class="metric-sub"><span id="consistencyTop">0</span>%</p>
+          </div>
+        </article>
+
+        <article class="metric-card missed">
+          <div class="metric-icon">×</div>
+          <div>
+            <p class="metric-label">Missed</p>
+            <p class="metric-value" id="missedTop">0</p>
+            <p class="metric-sub"><span id="missedPercent">0</span>%</p>
+          </div>
+        </article>
+
+        <article class="metric-card different">
+          <div class="metric-icon">↔</div>
+          <div>
+            <p class="metric-label">Different from Plan</p>
+            <p class="metric-value" id="differentTop">0</p>
+            <p class="metric-sub"><span id="differentPercent">0</span>%</p>
+          </div>
+        </article>
+
+        <article class="metric-card consistency">
+          <div class="metric-icon">↗</div>
+          <div>
+            <p class="metric-label">Consistency</p>
+            <p class="metric-value"><span id="consistencyCard">0</span>%</p>
+            <p class="metric-sub">This month</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="layout">
+        <div>
+          <section class="panel calendar-panel">
+            <div class="week-title">
+              <h2>📅 WEEK 1 <span>(Build habit, don’t suffer)</span></h2>
+              <span>Goal: Get consistent, reduce soreness</span>
+            </div>
+
+            <table class="tracker">
+              <thead>
+                <tr class="day-row">
+                  <th class="row-label">DAY</th>
+                  <th>FRIDAY</th>
+                  <th>SATURDAY</th>
+                  <th>SUNDAY</th>
+                  <th>MONDAY</th>
+                  <th>TUESDAY</th>
+                  <th>WEDNESDAY</th>
+                  <th>THURSDAY</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="date-row">
+                  <td class="row-label">DATE</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>6</td>
+                  <td>7</td>
+                </tr>
+
+                <tr class="workout-row" id="workoutRow">
+                  <td class="row-label">WORKOUT<br><span>(Plan)</span></td>
+                  <td data-day="0">Walk 4 km</td>
+                  <td data-day="1">Strength (30 min)<br>+ optional 2–3 km</td>
+                  <td data-day="2">Walk 5 km</td>
+                  <td data-day="3">Walk 4 km<br>(easy)</td>
+                  <td data-day="4">Strength + 3 km<br>light walk</td>
+                  <td data-day="5">Long walk<br>6–7 km</td>
+                  <td data-day="6">Rest or 3/4 km<br>[Strength + Stretching]</td>
+                </tr>
+
+                <tr class="status-row">
+                  <td class="row-label">STATUS</td>
+                  <td><button class="status-btn" data-status="done" data-day="0">✓</button></td>
+                  <td><button class="status-btn" data-status="done" data-day="1">✓</button></td>
+                  <td><button class="status-btn" data-status="done" data-day="2">✓</button></td>
+                  <td><button class="status-btn" data-status="done" data-day="3">✓</button></td>
+                  <td><button class="status-btn" data-status="missed" data-day="4">×</button></td>
+                  <td><button class="status-btn" data-status="missed" data-day="5">×</button></td>
+                  <td><button class="status-btn" data-status="different" data-day="6">−</button></td>
+                </tr>
+
+                <tr class="notes-row">
+                  <td class="row-label">NOTES<br><span>(Time, Distance, etc)</span></td>
+                  <td>57:20, 4.08 km</td>
+                  <td>29:43, 286 kcal</td>
+                  <td>01:11:12,<br>5.01 km</td>
+                  <td>4.02 km,<br>1:08:47</td>
+                  <td>–</td>
+                  <td>–</td>
+                  <td>26:53, 273 kcal</td>
+                </tr>
+
+                <tr class="food-row">
+                  <td class="row-label">FOOD</td>
+                  <td>Breakfast: roti wholemeal + peanut butter<br>Lunch: nasi + kari ayam + salad<br>Dinner: roti + ayam rebus + salad</td>
+                  <td>Breakfast: roti wholemeal + peanut butter<br>Lunch: nasi + kari daging + ulam + ayam goreng<br>Dinner: laksa + cucur udang</td>
+                  <td>Breakfast: roti wholemeal + peanut butter<br>Lunch: nasi + ayam masak lemak + kacang panjang + timun</td>
+                  <td>Breakfast: roti wholemeal + peanut butter<br>Lunch: nasi + ayam masak lemak + salad<br>Dinner: ikan bakar + sayur</td>
+                  <td>–</td>
+                  <td>Lunch: singgang ikan + kacang buncis<br>Dinner: burger daging double + 100 zero calorie sugar + maggi tomyam</td>
+                  <td>Breakfast: –<br>Lunch: nasi putih + kari ikan + sayur<br>Dinner: –</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="bottom">
+            <article class="panel overview">
+              <h3>This Month Overview</h3>
+              <div class="bar-chart">
+                <div class="bar active" id="week1Bar" style="height:64%;"><strong id="week1Percent">64%</strong><span>Week 1</span></div>
+                <div class="bar" style="height:48%;"><span>Week 2</span></div>
+                <div class="bar" style="height:48%;"><span>Week 3</span></div>
+                <div class="bar" style="height:48%;"><span>Week 4</span></div>
+              </div>
+            </article>
+
+            <article class="panel remember">
+              <h3>☆ Remember</h3>
+              <p>It’s okay to have off days.</p>
+              <p>What matters is you keep showing up.</p>
+            </article>
+          </section>
+        </div>
+
+        <aside class="sidebar">
+          <section class="panel side-card">
+            <h3>Month Summary</h3>
+            <div class="summary-line"><span>Total Sessions (Plan)</span><strong id="totalSide">0</strong></div>
+            <div class="summary-line"><span>Completed</span><strong class="green-text" id="completedSide">0</strong></div>
+            <div class="summary-line"><span>Missed</span><strong class="red-text" id="missedSide">0</strong></div>
+            <div class="summary-line"><span>Different from Plan</span><strong class="yellow-text" id="differentSide">0</strong></div>
+            <div class="donut-wrap">
+              <span>Consistency</span>
+              <div class="donut" id="donut"><span id="donutText">0%</span></div>
+            </div>
+          </section>
+
+          <section class="panel side-card">
+            <h3>Legend</h3>
+            <div class="legend-item"><span class="legend-icon done">✓</span><span>Done<br><small>(Followed Plan)</small></span></div>
+            <div class="legend-item"><span class="legend-icon missed">×</span><span>Missed<br><small>(Didn’t do)</small></span></div>
+            <div class="legend-item"><span class="legend-icon different">−</span><span>Different from Plan<br><small>(Did something else)</small></span></div>
+          </section>
+
+          <section class="panel side-card">
+            <h3>Notes</h3>
+            <textarea placeholder="Write your notes, how you feel, what you learned..."></textarea>
+          </section>
+        </aside>
+      </section>
+
+      <section class="panel tips">
+        <h3>💡 Tips</h3>
+        <ul>
+          <li>Focus on progress, not perfection.</li>
+          <li>Listen to your body.</li>
+          <li>Consistency &gt; intensity.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- This connects the HTML file to the JavaScript function file -->
+  <script src="script.js"></script>
+</body>
+</html>

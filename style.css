@@ -1,0 +1,655 @@
+/* =========================
+   1. BASIC SETTINGS
+   ========================= */
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #d9dee8;
+  --text: #111827;
+  --muted: #6b7280;
+
+  --green: #2f9e44;
+  --green-soft: #eef9f0;
+
+  --red: #d92d20;
+  --red-soft: #fff1f1;
+
+  --yellow: #d99a00;
+  --yellow-soft: #fff8e7;
+
+  --blue: #1d4ed8;
+  --blue-soft: #eef4ff;
+
+  --purple-soft: #f5f3ff;
+
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  max-width: 1480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+/* =========================
+   2. TOP HEADER
+   ========================= */
+
+.topbar {
+  height: 96px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.brand h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: -0.3px;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 13px;
+  color: #374151;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.month-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-size: 16px;
+}
+
+.profile {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  position: relative;
+}
+
+.profile::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  top: 8px;
+  left: 13px;
+}
+
+.profile::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 12px;
+  border: 2px solid #111;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  border-bottom: 0;
+  bottom: 8px;
+  left: 8px;
+}
+
+main {
+  padding: 20px 28px 32px;
+}
+
+/* =========================
+   3. TOP PROGRESS CARDS
+   ========================= */
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.metric-card {
+  min-height: 116px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 28px;
+  box-shadow: var(--shadow);
+}
+
+.metric-card.done {
+  background: linear-gradient(135deg, var(--green-soft), #fff);
+  border-color: #bbdfc0;
+}
+
+.metric-card.missed {
+  background: linear-gradient(135deg, var(--red-soft), #fff);
+  border-color: #f0b6b3;
+}
+
+.metric-card.different {
+  background: linear-gradient(135deg, var(--yellow-soft), #fff);
+  border-color: #efd18b;
+}
+
+.metric-card.consistency {
+  background: linear-gradient(135deg, var(--purple-soft), #fff);
+  border-color: #cbc2ff;
+}
+
+.metric-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 32px;
+}
+
+.metric-card.done .metric-icon {
+  color: var(--green);
+}
+
+.metric-card.missed .metric-icon {
+  color: var(--red);
+}
+
+.metric-card.different .metric-icon {
+  color: #111;
+}
+
+.metric-card.consistency .metric-icon {
+  color: var(--blue);
+}
+
+.metric-label {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.metric-value {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.metric-sub {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+/* =========================
+   4. MAIN LAYOUT
+   ========================= */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.calendar-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.week-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.week-title h2 {
+  font-size: 17px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-title span {
+  font-size: 13px;
+  color: #111827;
+}
+
+/* =========================
+   5. TRAINING TABLE
+   ========================= */
+
+table.tracker {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tracker th,
+.tracker td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tracker th:last-child,
+.tracker td:last-child {
+  border-right: 0;
+}
+
+.tracker tr:last-child td {
+  border-bottom: 0;
+}
+
+.row-label {
+  width: 128px;
+  font-weight: 700;
+  background: #fafafa;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.row-label span {
+  font-weight: 400;
+}
+
+.day-row th {
+  height: 44px;
+  font-size: 14px;
+  background: #fbfbfb;
+}
+
+.date-row td {
+  height: 44px;
+  background: #edf6ff;
+  font-size: 15px;
+}
+
+.workout-row td {
+  height: 112px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  background: #fff;
+}
+
+.workout-row td.status-done-bg {
+  background: var(--green-soft);
+}
+
+.workout-row td.status-missed-bg {
+  background: var(--red-soft);
+}
+
+.workout-row td.status-different-bg {
+  background: var(--yellow-soft);
+}
+
+.status-row td {
+  height: 70px;
+  background: #fff;
+}
+
+.notes-row td {
+  height: 76px;
+  padding: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.food-row td {
+  height: 136px;
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================
+   6. CLICKABLE STATUS BUTTONS
+   ========================= */
+
+.status-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+  background: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.status-btn.done {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.status-btn.missed {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.status-btn.different {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+/* =========================
+   7. RIGHT SIDEBAR
+   ========================= */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.side-card {
+  padding: 18px;
+}
+
+.side-card h3 {
+  margin: 0 0 18px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.summary-line:last-child {
+  border-bottom: 0;
+}
+
+.green-text {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.red-text {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.yellow-text {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* =========================
+   8. CONSISTENCY CIRCLE
+   ========================= */
+
+.donut-wrap {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.donut {
+  --value: 64;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) calc(var(--value) * 1%), #e5e7eb 0);
+  display: grid;
+  place-items: center;
+  position: relative;
+  font-weight: 700;
+}
+
+.donut::before {
+  content: "";
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  background: white;
+  border-radius: 50%;
+}
+
+.donut span {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+}
+
+/* =========================
+   9. LEGEND AND NOTES
+   ========================= */
+
+.legend-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.legend-icon {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.8px solid #9ca3af;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+.legend-icon.done {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.legend-icon.missed {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.legend-icon.different {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+textarea {
+  width: 100%;
+  height: 76px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: inherit;
+  color: #374151;
+}
+
+/* =========================
+   10. BOTTOM SECTIONS
+   ========================= */
+
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.overview,
+.remember,
+.tips {
+  padding: 18px;
+}
+
+.overview h3,
+.remember h3,
+.tips h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.bar-chart {
+  height: 96px;
+  display: flex;
+  align-items: end;
+  gap: 34px;
+  padding: 10px 0 0 32px;
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.bar {
+  width: 42px;
+  background: #e5e7eb;
+  border-radius: 4px 4px 0 0;
+  position: relative;
+}
+
+.bar.active {
+  background: #78b96b;
+}
+
+.bar span {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.bar strong {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.remember {
+  background: linear-gradient(135deg, var(--blue-soft), #fff);
+  border-color: #bcd2ff;
+}
+
+.remember h3 {
+  color: var(--blue);
+}
+
+.remember p,
+.tips li {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.tips {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #fff9eb, #fff);
+  border-color: #f0d79c;
+}
+
+.tips ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* =========================
+   11. RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 1100px) {
+  .metrics,
+  .layout,
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .tracker {
+    min-width: 900px;
+  }
+
+  .calendar-panel {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    height: auto;
+    padding: 18px;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .top-actions {
+    display: none;
+  }
+
+  .metrics {
+    gap: 12px;
+  }
+
+  main {
+    padding: 16px;
+  }
+}
